@@ -42,3 +42,13 @@ body {
 .field_with_errors {
   display: contents;
 }
+
+/* 日付が未入力のとき、元の yyyy/mm/dd を非表示にする */
+input[type="date"].custom-date:invalid::-webkit-datetime-edit {
+  color: transparent;
+}
+
+/* フォーカス（クリック）したときは元に戻す */
+input[type="date"].custom-date:focus::-webkit-datetime-edit {
+  color: inherit;
+}
