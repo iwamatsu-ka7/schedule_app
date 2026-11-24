@@ -31,7 +31,7 @@
             <td class="pe-4 text-end">
               <%= link_to "詳細", post_path(post), class: "text-decoration-none me-4" %>
               <%= link_to "編集", edit_post_path(post), class: "text-decoration-none me-4" %>
-              <%= link_to "削除", post_path(post), data: { turbo_method: :delete, turbo_confirm: "予定を削除しますか？" }, class: "text-decoration-none" %>
+              <%= link_to "削除", post_path(post), data: { turbo_method: :delete, turbo_confirm: "「#{post.title}」を削除してよろしいですか？\nこの操作は取り消せません。" }, class: "text-decoration-none" %>
             </td>
           </tr>
         <% end %>
