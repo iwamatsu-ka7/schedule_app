@@ -1,22 +1,42 @@
-<%= link_to "← 一覧に戻る", posts_path %>
-<h1><%= @post.title %></h1>
-<%= link_to "編集", edit_post_path(@post) %>
+<div class="mx-auto" style="max-width: 800px;">
+  <!-- 上部の「← 一覧に戻る」リンク -->
+  <div class="mb-4">
+    <%= link_to posts_path, class: "text-decoration-none d-inline-flex align-items-center fw-bold" do %>
+      <i class="bi bi-arrow-left me-2"></i> 一覧に戻る
+    <% end %>
+  </div>
 
-<table>
-  <tr>
-    <th>開始日</th>
-    <td><%= @post.start_date.strftime("%Y/%m/%d") %></td>
-  </tr>
-  <tr>
-    <th>終了日</th>
-    <td><%= @post.end_date.strftime("%Y/%m/%d") %></td>
-  </tr>
-  <tr>
-    <th>終日</th>
-    <td><%= @post.all_day ? "○" : "" %></td>
-  </tr>
-  <tr>
-    <th>スケジュールメモ</th>
-    <td><%= @post.body %></td>
-  </tr>
-</table>
+  <!-- タイトルと右側の「編集」ボタン -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="h4 fw-bold m-0"><%= @post.title %></h2>
+    <%= link_to edit_post_path(@post), class: "btn btn-outline-primary px-3 py-2 fw-bold bg-white" do %>
+      <i class="bi bi-pencil-fill me-1"></i> 編集
+    <% end %>
+  </div>
+
+  <!-- 詳細テーブルを囲む白いカード -->
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+      <table class="table table-bordered mb-0 align-middle">
+        <tbody>
+          <tr>
+            <th class="bg-light py-3 px-4 fw-bold" style="width: 28%;">開始日</th>
+            <td class="py-3 px-4"><%= @post.start_date.strftime("%Y/%m/%d") %></td>
+          </tr>
+          <tr>
+            <th class="bg-light py-3 px-4 fw-bold">終了日</th>
+            <td class="py-3 px-4"><%= @post.end_date.strftime("%Y/%m/%d") %></td>
+          </tr>
+          <tr>
+            <th class="bg-light py-3 px-4 fw-bold">終日</th>
+            <td class="py-3 px-4"><%= @post.all_day ? "○" : "" %></td>
+          </tr>
+          <tr>
+            <th class="bg-light py-3 px-4 fw-bold">スケジュールメモ</th>
+            <td class="py-3 px-4"><%= safe_join(@post.body.to_s.split("\n"), tag(:br)) %></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
