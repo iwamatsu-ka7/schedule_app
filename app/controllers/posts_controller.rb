@@ -25,19 +25,32 @@ class PostsController < ApplicationController
   def edit
   end
 
-  def update
-    if @post.update(post_params)
-      redirect_to posts_path, notice: "予定を更新しました"
+  def create
+    @post = Post.new(post_params)
+    if @post.save
+      redirect_to posts_path, notice: "スケジュールを登録しました"
     else
-      flash.now[:alert] = "予定の更新に失敗しました"
+      flash.now[:alert] = "スケジュールの登録に失敗しました"
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  def update
+    @post = Post.find(params[:id])
+    if @post.update(post_params)
+      redirect_to posts_path, notice: "スケジュールを更新しました"
+    else
+      flash.now[:alert] = "スケジュールの更新に失敗しました"
       render :edit, status: :unprocessable_entity
     end
   end
 
   def destroy
+    @post = Post.find(params[:id])
     @post.destroy
-    redirect_to posts_path, notice: "予定を削除しました", status: :see_other
+    redirect_to posts_path, notice: "スケジュールを削除しました", status: :see_other
   end
+
 
   private
 

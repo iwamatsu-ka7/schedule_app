@@ -28,15 +28,34 @@
     </header>
 
     <main class="container pb-5">
-      <% flash.each do |message_type, message| %>
-        <% alert_class = (message_type == "notice") ? "alert-success" : "alert-danger" %>
-        <div class="alert <%= alert_class %> alert-dismissible fade show" role="alert">
-          <%= message %>
-          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-      <% end %>
-
       <%= yield %>
     </main>
+    <% if flash[:notice].present? %>
+      <div id="flash-toast" class="position-fixed bottom-0 start-50 translate-middle-x mb-4 px-5 py-3 text-white rounded shadow" style="background-color: #323232; z-index: 1055; min-width: 320px; text-align: center;">
+        <%= flash[:notice] %>
+      </div>
+    <% end %>
+
+    <% if flash[:alert].present? %>
+      <div id="flash-toast" class="position-fixed bottom-0 start-50 translate-middle-x mb-4 px-5 py-3 text-white rounded shadow" style="background-color: #ff4d4f; z-index: 1055; min-width: 320px; text-align: center;">
+        <%= flash[:alert] %>
+      </div>
+    <% end %>
+
+    <script>
+      ["turbo:load", "turbo:render"].forEach(function(eventName) {
+        document.addEventListener(eventName, function() {
+          const toast = document.getElementById("flash-toast");
+          if (toast) {
+            setTimeout(function() {
+              toast.style.transition = "opacity 0.5s ease";
+              toast.style.opacity = "0";
+              setTimeout(() => toast.remove(), 500);
+            }, 3000);
+          }
+        });
+      });
+    </script>
   </body>
+
 </html>
