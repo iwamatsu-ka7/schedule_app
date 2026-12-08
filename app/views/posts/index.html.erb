@@ -1,0 +1,48 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="h4 fw-bold m-0">予定一覧</h2>
+  <%= link_to new_post_path, class: "btn btn-primary px-3 py-2 fw-bold" do %>
+    <i class="bi bi-plus-circle-fill me-1"></i> 新規追加
+  <% end %>
+</div>
+
+<div class="card border-0 shadow-sm mb-4">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0 schedule-table">
+      <thead>
+        <tr class="small">
+          <th class="py-3 ps-4">ID</th>
+          <th class="py-3">タイトル</th>
+          <th class="py-3">開始日</th>
+          <th class="py-3">終了日</th>
+          <th class="py-3 text-center">終日</th>
+          <th class="py-3">更新日時</th>
+          <th class="py-3"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @posts.each do |post| %>
+          <tr>
+            <td class="ps-4"><%= post.id %></td>
+            <td><%= post.title %></td>
+            <td><%= post.start_date.strftime("%Y/%m/%d") %></td>
+            <td><%= post.end_date.strftime("%Y/%m/%d") %></td>
+            <td class="text-center"><%= post.all_day ? "○" : "" %></td>
+            <td><%= post.updated_at.strftime("%Y/%m/%d %H:%M") %></td>
+            <td class="pe-4 text-end">
+              <%= link_to "詳細", post_path(post), class: "text-decoration-none me-4" %>
+              <%= link_to "編集", edit_post_path(post), class: "text-decoration-none me-4" %>
+              <%= link_to "削除", post_path(post), data: { turbo_method: :delete, turbo_confirm: "「#{post.title}」を削除してよろしいですか？\nこの操作は取り消せません。" }, class: "text-decoration-none" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="card-body py-3 px-4 d-flex justify-content-between align-items-center">
+    <p class="m-0 text-muted small">予定合計 <strong class="text-dark fs-5 ms-1 me-1"><%= @posts.count %></strong> 件</p>
+    <p class="m-0 text-muted small">本日の日付 <%= Date.today.strftime("%Y/%m/%d") %></p>
+  </div>
+</div>
